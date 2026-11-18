@@ -3,6 +3,22 @@ const reviewCardTitle = document.querySelector(".review-card__title");
 const reviewCardReview = document.getElementById("review-card__review-box")
 const reviewCardCloseBtn = document.querySelector(".review-card__close");
 
+let resorts = [];
+let reviews = [];
+
+const map = L.map("map").setView([43.9, -71.9], 7);
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
+  attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ",
+}).addTo(map);
+
+const resortLayer = L.layerGroup().addTo(map);
+const smileyLayer = L.layerGroup();
+const mapOverlays = {
+  "Resorts": resortLayer,
+  "Smiley": smileyLayer,
+};
+
+resortLayer.clearLayers();
 
 function createElement(tag, classNames, textContent) {
   const elem = document.createElement(tag);
@@ -31,6 +47,10 @@ function getResortReviewByName(reviews, resortName) {
   }
   return allReviews;
 }
+
+
+
+
 
 function renderReviewContent(reviews) {
   reviewCardReview.replaceChildren();
@@ -61,26 +81,32 @@ function handleReviewClose() {
 }
 
 
-const map = L.map("map").setView([43.9, -71.9], 7);
-L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}", {
-  attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ",
-}).addTo(map);
-
-const resortLayer = L.layerGroup().addTo(map);
-const mapOverlays = {
-  "Resorts": resortLayer,
-};
-
-resortLayer.clearLayers();
-
-for (const resort of RESORTS) {
-  L.marker([resort.lat, resort.lng])
-    .addTo(resortLayer)
-    .bindPopup(resort.name)
-    .on("click", () => {
-      handleResortClick(resort.name);
-    });
+function drawMarkers() {
+  for (const resort of resorts) {
+    L.marker([resort.lat, resort.lng])
+      .addTo(resortLayer)
+      .bindPopup(resort.name)
+      .on("click", () => {
+        reviewCard.classList
+          .add("review-card--visible")
+        handleResortClick(resort.name);
+      });
+  }
 }
+
+async function initialLoad() {
+  try {
+    resorts = await loadResorts();
+    reviews = await loadReviews();
+  } catch (err) {
+    console.log(err)
+    ERROR_DISPLAY.innerHTML = ERROR_MESSAGE
+  }
+  drawMarkers();
+}
+
+initialLoad()
+
 
 reviewCardCloseBtn.onclick = handleReviewClose;
 map.on("click", handleReviewClose);
