@@ -18,8 +18,6 @@ const mapOverlays = {
   "Smiley": smileyLayer,
 };
 
-resortLayer.clearLayers();
-
 function createElement(tag, classNames, textContent) {
   const elem = document.createElement(tag);
 
@@ -80,7 +78,6 @@ function handleReviewClose() {
   reviewCard.classList.remove("review-card--visible");
 }
 
-
 function drawMarkers() {
   for (const resort of resorts) {
     L.marker([resort.lat, resort.lng])
@@ -98,11 +95,11 @@ async function initialLoad() {
   try {
     resorts = await loadResorts();
     reviews = await loadReviews();
+    drawMarkers();
   } catch (err) {
     console.log(err)
     ERROR_DISPLAY.innerHTML = ERROR_MESSAGE
   }
-  drawMarkers();
 }
 
 initialLoad()
