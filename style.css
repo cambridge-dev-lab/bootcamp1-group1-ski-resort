@@ -11,6 +11,8 @@
 
 * {
   box-sizing: border-box;
+  /* margin: 0;
+  padding: 0; */
 }
 
 body {
@@ -321,4 +323,107 @@ h1 {
   background: var(--surface);
   color: var(--ink);
   margin-bottom: 1rem;
+}
+
+.reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.list-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 24px;
+  background-color: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  gap: 1rem;
+}
+
+.profile {
+  display: flex;
+  gap: 0.5rem;
+  /* line-height: 0px; */
+  align-items: center;
+}
+
+.avatar {
+  max-width: 2rem;
+  max-height: 2rem;
+}
+
+.author-info>*,p {
+  margin: 0rem;
+}
+
+.author-info {
+  display: flex;
+  flex-direction: column;
+  /* gap: 0.625rem; */
+}
+
+.author {
+  font-size: 1rem;
+  /* margin-bottom: 0.625rem; */
+}
+
+.sport-type {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.list-card .material-symbols-outlined {
+  font-size: 1rem;
+  color: gray;
+}
+
+.sport {
+  font-size: .875rem;
+  color: gray;
+}
+
+.card-data>*,p {
+  margin: 0rem;
+}
+
+.card-data {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resort-info>*,p {
+  margin: 0rem;
+}
+
+.resort-rating {
+  display: flex;
+  align-items: center;
+}
+
+.rate-star {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.favorite-el {
+  display: flex;
+  column-gap: 3rem;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+.favorite {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.fav-label {
+  color: gray;
+  font-size: .875rem;
 }
