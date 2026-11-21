@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700&display=swap"
     rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=star,snowboarding,downhill_skiing" />
 </head>
 
 <body>
@@ -30,7 +31,7 @@
     <button id="login-btn" class="login-btn">Log in</button>
   </header>
 
-  <div id="map-view">
+  <div id="map-view" class="hidden">
     <div id="map">
     </div>
 
@@ -95,13 +96,45 @@
     </div>
   </div>
 
-  <div id="list-view" class="hidden">
+  <div id="list-view" >
     ToDo: List
     <select id="resort-select">
       <option value="all">All resorts</option>
     </select>
-    <div id="reviews">
-      ToDo: Reviews
+    <div id="reviews" class="reviews">
+      <!-- <div id="list-card" class="list-card">
+        <div id="profile" class="profile">
+          <img id="avatar" class="avatar" src="avatar-woman.png">
+          <div id="author-info" class="author-info">
+            <p id="author" class="author">Author</p>
+            <div id="sport-type" class="sport-type">
+              <span class="material-symbols-outlined" id="sport-icon">snowboarding</span>
+              <p id="sport" class="sport">Snowboarder</p>
+            </div>
+          </div>
+        </div>
+        <div id="card-data" class="card-data">
+          <div id="resort-info" class="resort-info">
+            <h3 id="resort" class="resort">Resort Name</h3>
+            <div id="resort-rating" class="resort-rating">
+              <p id="rating" class="rating">4.8</p>
+              <span class="material-symbols-outlined">star</span>
+            </div>
+          </div>
+          <div id="favorite-el" class="favorite-el">
+            <div id="favorite" class="favorite">
+              <p id="fav-label" class="fav-label">Favorite Slope</p>
+              <p id="slope" class="slope">Slope Name</p>
+            </div>
+            <div id="favorite" class="favorite">
+              <p id="fav-label" class="fav-label">Favorite Lift</p>
+              <p id="lift" class="lift">Lift Name</p>
+            </div>
+          </div>
+          <p id="content" class="content">Loon mountain is awesome! 
+I recommend going during the week when there is more parking available, otherwise it fills up fast over the weekends.</p>
+        </div>
+      </div> -->
     </div>
   </div>
 
