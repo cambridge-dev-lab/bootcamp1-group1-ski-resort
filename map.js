@@ -67,10 +67,8 @@ L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map
 }).addTo(map);
 
 const resortLayer = L.layerGroup().addTo(map);
-const smileyLayer = L.layerGroup();
 const mapOverlays = {
   "Resorts": resortLayer,
-  "Smiley": smileyLayer,
 };
 
 resortLayer.clearLayers();
@@ -87,5 +85,4 @@ for (const resort of RESORTS) {
 reviewCardCloseBtn.onclick = handleReviewClose;
 map.on("click", handleReviewClose);
 
-const layerControl = L.control.layers(null, mapOverlays).addTo(map);
 
