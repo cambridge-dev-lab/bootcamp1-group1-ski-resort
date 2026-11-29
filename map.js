@@ -11,6 +11,14 @@ for (const resort of RESORTS) {
 }
 
 
+const smileyLayer = L.layerGroup();
+
+const mapOverlays = {
+  "Smiley": smileyLayer,
+};
+
+const layerControl = L.control.layers(null, mapOverlays).addTo(map);
+
 
 // for testing purposes; delete later
 
