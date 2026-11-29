@@ -3,16 +3,15 @@ L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map
   attribution: "Tiles © Esri — Esri, DeLorme, NAVTEQ",
 }).addTo(map);
 
+const resortLayer = L.layerGroup().addTo(map);
+const smileyLayer = L.layerGroup();
 
 for (const resort of RESORTS) {
   L.marker([resort.lat, resort.lng])
-    .addTo(map)
+    .addTo(resortLayer)
     .bindPopup(resort.name)
 }
 
-
-const resortLayer = L.layerGroup().addTo(map);
-const smileyLayer = L.layerGroup();
 
 const mapOverlays = {
   "Resorts": resortLayer,
@@ -39,14 +38,6 @@ for (const dot of SMILEY) {
   L.marker([dot.lat, dot.lng])
     .addTo(smileyLayer)
 }
-// AI slop:
-map.on("overlayadd", (e) => {
-  setTimeout(() => {
-    if (e.layer === smileyLayer) map.removeLayer(resortLayer);
-    if (e.layer === resortLayer) map.removeLayer(smileyLayer);
-  }, 0);
-});
-
 // AI slop:
 map.on("overlayadd", (e) => {
   setTimeout(() => {
