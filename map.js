@@ -11,9 +11,11 @@ for (const resort of RESORTS) {
 }
 
 
+const resortLayer = L.layerGroup().addTo(map);
 const smileyLayer = L.layerGroup();
 
 const mapOverlays = {
+  "Resorts": resortLayer,
   "Smiley": smileyLayer,
 };
 
@@ -37,6 +39,14 @@ for (const dot of SMILEY) {
   L.marker([dot.lat, dot.lng])
     .addTo(smileyLayer)
 }
+// AI slop:
+map.on("overlayadd", (e) => {
+  setTimeout(() => {
+    if (e.layer === smileyLayer) map.removeLayer(resortLayer);
+    if (e.layer === resortLayer) map.removeLayer(smileyLayer);
+  }, 0);
+});
+
 // AI slop:
 map.on("overlayadd", (e) => {
   setTimeout(() => {
