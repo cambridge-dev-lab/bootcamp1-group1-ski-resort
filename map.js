@@ -76,17 +76,15 @@ function handleReviewClose() {
   reviewCard.classList.remove("review-card--visible");
 }
 
-function updateElement(query, elemId, fieldToCheck) {
-  elemId.disabled = !query.checkValidity() || !query[fieldToCheck].value.trim();
+function updateSubmitBtnState() {
+  submitBtn.disabled = !reviewForm.checkValidity() || !reviewForm.author.value.trim();
 }
 
-function setSubmitBtnState() {
-  const upd = () => updateElement(reviewForm, submitBtn, "author");
+function initSubmitBtn() {
+  updateSubmitBtnState();
 
-  upd();
-
-  reviewForm.addEventListener("input", upd);
-  reviewForm.addEventListener("change", upd);
+  reviewForm.addEventListener("input", updateSubmitBtnState);
+  reviewForm.addEventListener("change", updateSubmitBtnState);
 }
 
 function getLatestReviewId() {
@@ -131,9 +129,9 @@ async function handleReviewSubmission(event) {
 
 
   reviews.push(review);
-  showResortCard(activeResort)
+  showResortCard(activeResort);
   reviewForm.reset();
-  updateElement(reviewForm, submitBtn, "author");
+  updateSubmitBtnState();
 
   dialog.close();
 }
@@ -151,7 +149,7 @@ function handleReviewDialog() {
 
   reviewForm.addEventListener("submit", handleReviewSubmission);
 
-  setSubmitBtnState();
+  initSubmitBtn();
 
 }
 
@@ -198,37 +196,3 @@ reviewCardCloseBtn.onclick = handleReviewClose;
 map.on("click", handleReviewClose);
 
 const layerControl = L.control.layers(null, mapOverlays).addTo(map);
-
-
-
-
-
-
-
-
-
-
-// for testing purposes; delete later
-
-const SMILEY = [
-  { name: "Left eye", lat: 43.95, lng: -72.45 },
-  { name: "Right eye", lat: 43.95, lng: -71.55 },
-  { name: "Mouth 1", lat: 43.38, lng: -72.65 },
-  { name: "Mouth 2", lat: 43.14, lng: -72.40 },
-  { name: "Mouth 3", lat: 43.05, lng: -72.00 },
-  { name: "Mouth 4", lat: 43.14, lng: -71.60 },
-  { name: "Mouth 5", lat: 43.38, lng: -71.35 },
-];
-
-
-for (const dot of SMILEY) {
-  L.marker([dot.lat, dot.lng])
-    .addTo(smileyLayer)
-}
-// AI slop:
-map.on("overlayadd", (e) => {
-  setTimeout(() => {
-    if (e.layer === smileyLayer) map.removeLayer(resortLayer);
-    if (e.layer === resortLayer) map.removeLayer(smileyLayer);
-  }, 0);
-});
