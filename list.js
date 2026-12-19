@@ -98,8 +98,8 @@ function displayAllCards(reviews) {
 
 async function initialLoadList() {
   try {
-    resorts = await loadResorts();
-    reviews = await loadReviews();
+    const resorts = await loadResorts();
+    const reviews = await loadReviews();
     console.log(reviews);
     displayAllCards(reviews);
   } catch (err) {
